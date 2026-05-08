@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+  <html lang="bn">  
+<head>  
+  <meta charset="UTF-8">  
+  <meta name="viewport"  
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, shrink-to-fit=no, viewport-fit=cover">    <title>তোমার জন্য</title>    <style>  
+  
+    *{  
+      margin:0;  
+      padding:0;  
+      box-sizing:border-box;  
+    }  
+  
+    html,  
+    body{  
+      overflow-x:hidden;  
+      scroll-behavior:smooth;  
+    }  
+  
+    body{  
+      font-family:'Segoe UI','Noto Sans Bengali','Hind Siliguri','Arial',sans-serif;  
+  
+      background:  
+      radial-gradient(circle at top,#3a1c3f 0%,#1a1a2e 45%,#0d111c 100%);  
+  
+      min-height:100vh;  
+  
+      display:flex;  
+      align-items:center;  
+      justify-content:center;  
+  
+      padding:16px;  
+      margin:0;  
+  
+      position:relative;  
+    }  
+  
+    /* Floating Hearts */  
+  
+    .hearts{  
+      position:fixed;  
+      inset:0;  
+      overflow:hidden;  
+      pointer-events:none;  
+      z-index:0;  
+    }  
+  
+    .heart{  
+      position:absolute;  
+      bottom:-50px;  
+  
+      color:rgba(255,120,160,0.35);  
+  
+      animation:floatHeart linear infinite;  
+  
+      user-select:none;  
+    }  
+  
+    @keyframes floatHeart{  
+  
+      0%{  
+        transform:translateY(0) scale(0.8);  
+        opacity:0;  
+      }  
+  
+      10%{  
+        opacity:1;  
+      }  
+  
+      100%{  
+        transform:translateY(-120vh) scale(1.4);  
+        opacity:0;  
+      }  
+    }  
+  
+    /* Main Card */  
+  
+    .container{  
+      position:relative;  
+      z-index:2;  
+  
+      width:100%;  
+      max-width:500px;  
+  
+      background:rgba(255,249,247,0.82);  
+  
+      backdrop-filter:blur(16px);  
+      -webkit-backdrop-filter:blur(16px);  
+  
+      border-radius:36px;  
+  
+      box-shadow:  
+      0 30px 50px rgba(0,0,0,0.45),  
+      0 10px 25px rgba(0,0,0,0.3);  
+  
+      padding:24px 20px 28px;  
+  
+      display:flex;  
+      flex-direction:column;  
+      align-items:center;  
+  
+      transition:all 0.3s ease;  
+  
+      min-height:min(80vh,850px);  
+  
+      border:1px solid rgba(255,200,180,0.25);  
+    }  
+  
+    /* Pages */  
+  
+    .page{  
+      display:none;  
+  
+      width:100%;  
+  
+      flex-direction:column;  
+      align-items:center;  
+      text-align:center;  
+  
+      word-break:break-word;  
+  
+      opacity:0;  
+      transform:translateY(15px);  
+  
+      transition:0.45s ease;  
+    }  
+  
+    .page.active{  
+      display:flex;  
+  
+      opacity:1;  
+      transform:translateY(0);  
+    }  
+  
+    /* Page 1 */  
+  
+    .thank-you-text{  
+  
+      font-size:clamp(1.8rem,7vw,2.6rem);  
+  
+      font-weight:700;  
+  
+      margin:20px 0 30px;  
+  
+      line-height:1.5;  
+      letter-spacing:0.5px;  
+  
+      color:#ff5fa2;  
+  
+      text-shadow:  
+      0 2px 8px rgba(255,105,180,0.25);  
+  
+      padding:0 5px;  
+    }  
+  
+    /* Page 2 */  
+  
+    .message-box{  
+      background:rgba(255,255,255,0.88);  
+  
+      border-radius:28px;  
+  
+      padding:20px 18px;  
+  
+      margin:15px 0 20px;  
+  
+      box-shadow:  
+      inset 0 2px 8px rgba(0,0,0,0.05),  
+      0 10px 20px rgba(100,50,70,0.15);  
+  
+      width:100%;  
+  
+      max-height:55vh;  
+  
+      overflow-y:auto;  
+  
+      text-align:left;  
+  
+      font-size:clamp(0.95rem,3.8vw,1.1rem);  
+  
+      line-height:1.8;  
+  
+      color:#2e1e2a;  
+  
+      border:1px solid rgba(255,180,190,0.35);  
+  
+      scrollbar-width:thin;  
+      scrollbar-color:#c2859b #fbe9e7;  
+    }  
+  
+    .message-box::-webkit-scrollbar{  
+      width:5px;  
+    }  
+  
+    .message-box::-webkit-scrollbar-track{  
+      background:#fbe9e7;  
+      border-radius:10px;  
+    }  
+  
+    .message-box::-webkit-scrollbar-thumb{  
+      background:#c2859b;  
+      border-radius:10px;  
+    }  
+  
+    .message-box p{  
+      margin-bottom:14px;  
+      white-space:pre-wrap;  
+      word-break:break-word;  
+    }  
+  
+    /* Page 3 */  
+  
+    .love-text{  
+      font-size:clamp(2.5rem,10vw,3.8rem);  
+  
+      font-weight:800;  
+  
+      color:#ff6d96;  
+  
+      margin:10px 0 15px;  
+  
+      text-shadow:0 0 18px rgba(255,80,130,0.5);  
+  
+      letter-spacing:1px;  
+    }  
+  
+    .heart-emoji{  
+      font-size:2.8rem;  
+  
+      filter:drop-shadow(0 4px 6px rgba(0,0,0,0.2));  
+    }  
+  
+    .image-container{  
+      margin:20px 0 10px;  
+  
+      border-radius:28px;  
+  
+      overflow:hidden;  
+  
+      box-shadow:0 20px 35px rgba(255,100,140,0.28);  
+  
+      width:100%;  
+      max-width:100%;  
+  
+      display:flex;  
+      justify-content:center;  
+  
+      background:#fce4e4;  
+  
+      padding:6px;  
+    }  
+  
+    .image-container img{  
+      display:block;  
+  
+      width:100%;  
+      max-width:280px;  
+  
+      height:auto;  
+  
+      border-radius:22px;  
+  
+      object-fit:cover;  
+  
+      aspect-ratio:1/1;  
+  
+      transition:transform 0.35s ease;  
+    }  
+  
+    .image-container img:hover{  
+      transform:scale(1.03);  
+    }  
+  
+    /* Buttons */  
+  
+    .btn-group{  
+      margin-top:25px;  
+  
+      width:100%;  
+  
+      display:flex;  
+      justify-content:center;  
+    }  
+  
+    .next-btn{  
+      border:none;  
+  
+      color:#f7e3d7;  
+  
+      font-weight:700;  
+  
+      font-size:1.3rem;  
+  
+      padding:14px 38px;  
+  
+      border-radius:50px;  
+  
+      letter-spacing:2px;  
+  
+      text-transform:uppercase;  
+  
+      background:  
+      linear-gradient(135deg,#41295a,#2F0743);  
+  
+      box-shadow:  
+      0 8px 18px rgba(0,0,0,0.4),  
+      0 2px 5px rgba(200,150,150,0.3);  
+  
+      border:1px solid rgba(220,180,180,0.35);  
+  
+      cursor:pointer;  
+  
+      transition:all 0.25s;  
+  
+      backdrop-filter:blur(10px);  
+      -webkit-backdrop-filter:blur(10px);  
+  
+      width:auto;  
+      min-width:160px;  
+  
+      display:flex;  
+      align-items:center;  
+      justify-content:center;  
+  
+      gap:6px;  
+  
+      white-space:nowrap;  
+    }  
+  
+    .next-btn:hover{  
+      transform:translateY(-2px);  
+  
+      box-shadow:  
+      0 12px 24px rgba(0,0,0,0.45);  
+    }  
+  
+    .next-btn:active{  
+      transform:scale(0.96);  
+    }  
+  
+    .next-btn::after{  
+      content:"🔥";  
+      font-size:1.2rem;  
+      margin-left:4px;  
+    }  
+  
+    /* Mobile */  
+  
+    @media (max-width:400px){  
+  
+      .container{  
+        padding:18px 14px 22px;  
+      }  
+  
+      .next-btn{  
+        padding:12px 28px;  
+        font-size:1.1rem;  
+      }  
+  
+      .message-box{  
+        padding:15px 12px;  
+      }  
+    }  
+  
+  </style>  </head>  <body>    <!-- Floating Hearts -->    <div class="hearts" id="hearts"></div>    <div class="container">  <!-- PAGE 1 -->  
+<div id="page1" class="page active">  
+
+  <div class="thank-you-text">  
+    Thank you for keeping my word.<br>  
+    And thank you for giving me your time.  
+  </div>  
+
+  <div class="btn-group">  
+    <button class="next-btn" id="goToPage2">  
+      NEXT  
+    </button>  
+  </div>  
+
+</div>  
+
+<!-- PAGE 2 -->  
+<div id="page2" class="page">  
+
+  <div class="message-box">  
+    <p>
+
+এটাই হয়তোবা তোমার কাছে আমার শেষ মেসেজ, তাই প্লিজ শেষবার একটু মন দিয়ে পড়িও।
+
+তুমি কোন রিলেশন করতে চাও না, আমি তোমার সেই সিদ্ধান্তটাকে সম্মান জানাই। কারণ আমিও রিলেশন করতে চাইতাম না।
+
+সত্যি বলতে, আমি কখনো ভাবিনি অনলাইনে কাউকে দেখে বা কথা বলে আমার মনে এমন একটা অনুভূতি তৈরি হবে। আমি তোমার চোখ দুটো দেখামাত্রই ভালবেসে ফেলেছিলাম। আমি জানি তুমি রিলেশনে করতে চাও না, আর আমি সেটা চাপিয়েও দিতে চাই না। তবে এটা সত্যি যে, তোমাকে দেখার পর থেকে আমার পছন্দ অনেক বদলে গেছে। এখন আর অন্য কাউকে ভাবতেই পারি না।
+
+মানুষ বলে অনলাইনে নাকি মন পাওয়া যায় না, কিন্তু তোমাকে দেখার পর আমার সেই ধারণাটা বদলে গেছে। কিছু মানুষ কোনো কারণ ছাড়াই প্রিয় হয়ে ওঠে।
+
+আমি জানি অনলাইনে অনেক ছেলেই মেয়েদের মেসেজ দিয়ে বিরক্ত করে, কিন্তু দয়া করে আমাকে তাদের মত মনে করো না। আমি সব মেয়েকে মেসেজ করে বেড়ানো কোনো 'লুচ্চা' টাইপের ছেলে নই। তোমাকে দেখার পর আমি শুধু তোমাকেই ভালোবেসেছি এবং তোমার সাথেই কথা বলতে চেয়েছি।
+
+আর আমি কল এ তোমার সাথে কথা বলতে চাইছিলাম কারণ একবার হলেও তোমার ভয়েসটা আমি শুনতে চাইছিলাম। কারণ আমি যাকে এত পছন্দ করি তার ভয়েসটা আমি একবার শুনবো না অথবা সরাসরি দেখব না এজন্যই ভিডিও কল দিতে বলতাম। আমি কখনোই তোমার সাথে কোনো সস্তা সম্পর্ক করতে চাইনি; আমার ইচ্ছা ছিল সবটুকু 'হালাল' ভাবে পূর্ণতা দেওয়া এবং একটি সুন্দর ভবিষ্যতের দিকে যাওয়া।
+
+আমাদের মধ্যে প্রায় 400-500 কিলোমিটার ডিসটেন্স হয়তো তাই তুমি আমাকে বিশ্বাস করতে পারছো না বা ভবিষ্যৎ নিয়ে দুশ্চিন্তা করছো। আমি তোমাকে জোর করব না, কারণ ভালোবাসায় জোরের কোনো জায়গা নেই। আমি শুধু চেয়েছিলাম তুমি জানো যে, আমার ভালোবাসা সত্যি ছিল এবং সেটা শুধু তোমার জন্যই ছিল।
+
+আমি আর তোমাকে বিরক্ত করব না। তুমি ভালো থেকো, নিজের খেয়াল রেখো, ভালো করে পড়াশোনা কর। যদি কোনোদিন মনে হয় আমার ভালোবাসাটা সত্যি ছিল আমি অপেক্ষায় থাকব। আল্লাহর ওপর সব ভার ছেড়ে দিলাম।
+
+আর যদি তোমার কোন সাহায্যর দরকার লাগে আমি কোন কাজে লাগতে পারি তাহলে আমাকে জানাবা।
+</p>
+</div>
+
+<div class="btn-group">  
+    <button class="next-btn" id="goToPage3">  
+      NEXT  
+    </button>  
+  </div>  
+
+</div>  
+
+<!-- PAGE 3 -->  
+<div id="page3" class="page">  
+
+  <div class="love-text">  
+    I love you  
+  </div>  
+
+  <div class="heart-emoji">  
+    🩷  
+  </div>  
+
+  <div class="image-container">  
+    <img src="sumi.jpg" alt="Special memory">  
+  </div>  
+
+  <div style="margin-top:20px;color:#ffd3e0;font-style:italic;opacity:0.85;">  
+    🌹  
+  </div>  
+
+</div>
+
+  </div>    <script>  
+  
+    (function(){  
+  
+      const page1=document.getElementById('page1');  
+      const page2=document.getElementById('page2');  
+      const page3=document.getElementById('page3');  
+  
+      const btnToPage2=document.getElementById('goToPage2');  
+      const btnToPage3=document.getElementById('goToPage3');  
+  
+      function showPage(pageToShow){  
+  
+        page1.classList.remove('active');  
+        page2.classList.remove('active');  
+        page3.classList.remove('active');  
+  
+        setTimeout(()=>{  
+          pageToShow.classList.add('active');  
+        },80);  
+      }  
+  
+      btnToPage2.addEventListener('click',function(){  
+        showPage(page2);  
+      });  
+  
+      btnToPage3.addEventListener('click',function(){  
+        showPage(page3);  
+      });  
+  
+      /* Floating Hearts */  
+  
+      const heartsContainer=document.getElementById('hearts');  
+  
+      function createHeart(){  
+  
+        const heart=document.createElement('div');  
+  
+        heart.classList.add('heart');  
+  
+        heart.innerHTML='🩷';  
+  
+        heart.style.left=Math.random()*100+'vw';  
+  
+        heart.style.fontSize=(18+Math.random()*28)+'px';  
+  
+        heart.style.animationDuration=(6+Math.random()*6)+'s';  
+  
+        heartsContainer.appendChild(heart);  
+  
+        setTimeout(()=>{  
+          heart.remove();  
+        },12000);  
+      }  
+  
+      setInterval(createHeart,700);  
+  
+      console.log('❤️ Premium Romantic Website Ready');  
+  
+    })();  
+  
+  </script> 
+   </body>  
+</html>
